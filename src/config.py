@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = None
     groq_api_key: str | None = None
     openai_api_key: str | None = None
+    openai_reasoning_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
     embedding_model: str = "intfloat/multilingual-e5-small"
     chunk_size: int = Field(700, ge=300, le=2000)
     chunk_overlap: int = Field(100, ge=0, le=500)
@@ -42,12 +43,12 @@ class Settings(BaseSettings):
             elif self.openai_api_key:
                 self.llm_provider = "openai"
             else:
-                self.llm_provider = "gemini"
+                self.llm_provider = "openai"
         if not self.llm_model:
             self.llm_model = {
                 "gemini": "gemini-2.0-flash",
                 "groq": "llama-3.1-8b-instant",
-                "openai": "gpt-4o-mini",
+                "openai": "gpt-6.2-sol",
             }[self.llm_provider]
         if self.abstain_threshold is None:
             self.abstain_threshold = (

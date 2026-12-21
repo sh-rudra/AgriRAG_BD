@@ -15,6 +15,22 @@ class LLMError(RuntimeError):
     pass
 
 
+def _openai_output_text(data: dict) -> str:
+    """Extract assistant text from a raw Responses API payload."""
+    if isinstance(data.get("output_text"), str) and data["output_text"].strip():
+        return data["output_text"].strip()
+    parts: list[str] = []
+    for item in data.get("output", []):
+        if item.get("type") != "message":
+            continue
+        for content in item.get("content", []):
+            if content.get("type") == "output_text" and content.get("text"):
+                parts.append(content["text"])
+    if not parts:
+        raise LLMError("OpenAI returned no usable answer")
+    return "\n".join(parts).strip()
+
+
 @dataclass
 class LLMClient:
     settings: Settings
@@ -62,12 +78,22 @@ class LLMClient:
             except (KeyError, IndexError) as exc:
                 raise LLMError("Gemini returned no usable answer") from exc
 
-        url = {
-            "groq": "https://api.groq.com/openai/v1/chat/completions",
-            "openai": "https://api.openai.com/v1/chat/completions",
-        }[provider]
+        if provider == "openai":
+            data = self._post(
+                "https://api.openai.com/v1/responses",
+                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                payload={
+                    "model": model,
+                    "input": prompt,
+                    "reasoning": {"effort": self.settings.openai_reasoning_effort},
+                    "max_output_tokens": 700,
+                    "store": False,
+                },
+            )
+            return _openai_output_text(data)
+
         data = self._post(
-            url,
+            "https://api.groq.com/openai/v1/chat/completions",
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             payload={
                 "model": model,
@@ -79,5 +105,5 @@ class LLMClient:
         try:
             return data["choices"][0]["message"]["content"].strip()
         except (KeyError, IndexError) as exc:
-            raise LLMError(f"{provider.title()} returned no usable answer") from exc
+            raise LLMError("Groq returned no usable answer") from exc
 

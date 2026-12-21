@@ -11,7 +11,7 @@ The application is deployment-ready for Streamlit Community Cloud. A hosted link
 - Optional automatic or user-selected rice, potato, and soil filters
 - Strict context-only prompt with validated inline citation IDs
 - Retrieval-derived confidence, pre-LLM abstention, and latency reporting
-- Swappable Gemini, Groq, or OpenAI HTTP client with retries
+- OpenAI Responses API default, with swappable Gemini and Groq clients and retries
 - Session, daily, and input-length limits for public-demo cost control
 - Reproducible acquisition, PDF/HTML parsing, Bangla OCR fallback, ingestion, and evaluation
 - Persisted model manifest that refuses mismatched indexes
@@ -53,11 +53,13 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set exactly one API key in `.env` and select its provider:
+Set your OpenAI API project key in `.env`:
 
 ```dotenv
-LLM_PROVIDER=gemini
-GEMINI_API_KEY=your_key_here
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-6.2-sol
+OPENAI_API_KEY=your_api_project_key_here
+OPENAI_REASONING_EFFORT=low
 ```
 
 Then run:
@@ -66,7 +68,9 @@ Then run:
 streamlit run app.py
 ```
 
-The committed E5 index loads directly; document downloads and ingestion are not needed to run the app. Supported alternatives are `GROQ_API_KEY` with `LLM_PROVIDER=groq` and `OPENAI_API_KEY` with `LLM_PROVIDER=openai`. Never commit `.env` or `.streamlit/secrets.toml`.
+The committed E5 index loads directly; document downloads and ingestion are not needed to run the app. `gpt-6.2-sol` is called through OpenAI's Responses API. Gemini and Groq remain supported alternatives. Never commit `.env` or `.streamlit/secrets.toml`.
+
+Codex/ChatGPT usage credits are not API credits. The key must belong to an OpenAI API organization with an active API credit grant or billing balance; check the API organization billing page before deployment.
 
 ## Rebuild the corpus
 
@@ -115,8 +119,9 @@ E5 is the deployment default because it had stronger retrieval hit rates, roughl
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `LLM_PROVIDER` | auto / `gemini` | `gemini`, `groq`, or `openai` |
-| `LLM_MODEL` | provider-specific | Generation model |
+| `LLM_PROVIDER` | `openai` | `openai`, `gemini`, or `groq` |
+| `LLM_MODEL` | `gpt-6.2-sol` | Generation model |
+| `OPENAI_REASONING_EFFORT` | `low` | OpenAI reasoning effort |
 | `EMBEDDING_MODEL` | `intfloat/multilingual-e5-small` | E5 or `Qwen/Qwen3-Embedding-0.6B` |
 | `TOP_K` | `5` | Retrieved passages |
 | `ABSTAIN_THRESHOLD` | E5 `0.83`; Qwen `0.36` | Optional minimum top cosine override |
@@ -129,9 +134,10 @@ E5 is the deployment default because it had stronger retrieval hit rates, roughl
 The selected target is Streamlit Community Cloud because E5 is the default. Push this repository, create an app with `app.py` as the entry point, and add these secrets in the dashboard:
 
 ```toml
-LLM_PROVIDER = "gemini"
-LLM_MODEL = "gemini-2.0-flash"
-GEMINI_API_KEY = "..."
+LLM_PROVIDER = "openai"
+LLM_MODEL = "gpt-6.2-sol"
+OPENAI_API_KEY = "..."
+OPENAI_REASONING_EFFORT = "low"
 ```
 
 No ingestion runs at deployment. The app caches both the embedding model and committed FAISS index. For Qwen, use Hugging Face Spaces instead and set the same variables in Space secrets; do not commit the temporary Qwen index unless it is intentionally selected as the deployment default.
