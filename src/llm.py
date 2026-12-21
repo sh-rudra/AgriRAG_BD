@@ -46,7 +46,14 @@ class LLMClient:
                     raise requests.HTTPError(
                         f"temporary provider error ({response.status_code})", response=response
                     )
-                response.raise_for_status()
+                if not response.ok:
+                    try:
+                        error = response.json().get("error", {})
+                        detail = error.get("message") or error.get("code")
+                    except ValueError:
+                        detail = None
+                    message = detail or f"provider returned HTTP {response.status_code}"
+                    raise LLMError(f"The language-model request was rejected: {message}")
                 return response.json()
             except (requests.RequestException, ValueError) as exc:
                 last_error = exc
