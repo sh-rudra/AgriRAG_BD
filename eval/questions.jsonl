@@ -1,0 +1,25 @@
+{"id":"rice-bn-01","question":"ধানের ব্লাস্ট রোগের লক্ষণ কী?","language":"bn","crop":"rice","expected_source":"brri_rice_blast_bn","out_of_scope":false}
+{"id":"rice-bn-02","question":"ব্লাস্ট রোগ হওয়ার আগে কী ব্যবস্থা নিতে হবে?","language":"bn","crop":"rice","expected_source":"brri_rice_blast_bn","out_of_scope":false}
+{"id":"rice-bn-03","question":"ব্লাস্ট দমনে পটাশ সার কীভাবে ব্যবহার করা হয়?","language":"bn","crop":"rice","expected_source":"brri_rice_blast_bn","out_of_scope":false}
+{"id":"rice-bn-04","question":"ধানের বাকানি রোগে গাছের কী পরিবর্তন হয়?","language":"bn","crop":"rice","expected_source":"brri_rice_flip_charts_bn","out_of_scope":false}
+{"id":"rice-bn-05","question":"ধানের রোগবালাই দমনে কী কী সতর্কতা দরকার?","language":"bn","crop":"rice","expected_source":"brri_rice_flip_charts_bn","out_of_scope":false}
+{"id":"rice-en-01","question":"What is site-specific nutrient management for rice?","language":"en","crop":"rice","expected_source":"irri_nutrient_manager_rice_en","out_of_scope":false}
+{"id":"rice-en-02","question":"Which factors besides nutrients affect rice yield?","language":"en","crop":"rice","expected_source":"irri_nutrient_manager_rice_en","out_of_scope":false}
+{"id":"potato-en-01","question":"What weather is favourable for potato late blight?","language":"en","crop":"potato","expected_source":"bamis_potato_diseases_en","out_of_scope":false}
+{"id":"potato-en-02","question":"What are the recommended controls for potato bacterial wilt?","language":"en","crop":"potato","expected_source":"bamis_potato_diseases_en","out_of_scope":false}
+{"id":"potato-en-03","question":"At what stage can potato leaf roll virus infest the crop?","language":"en","crop":"potato","expected_source":"bamis_potato_diseases_en","out_of_scope":false}
+{"id":"potato-en-04","question":"How should potatoes be cured after harvest?","language":"en","crop":"potato","expected_source":"bamis_potato_storage_en","out_of_scope":false}
+{"id":"potato-en-05","question":"At what temperature and humidity should cured potato be cold stored?","language":"en","crop":"potato","expected_source":"bamis_potato_storage_en","out_of_scope":false}
+{"id":"potato-en-06","question":"Why should rejected late-blight tubers not be left in the field?","language":"en","crop":"potato","expected_source":"plantwise_potato_late_blight_en","out_of_scope":false}
+{"id":"potato-en-07","question":"What field sanitation helps prevent potato late blight?","language":"en","crop":"potato","expected_source":"plantwise_potato_late_blight_en","out_of_scope":false}
+{"id":"potato-bn-01","question":"কোন আবহাওয়ায় আলুর নাবি ধসা রোগ দ্রুত ছড়ায়?","language":"bn","crop":"potato","expected_source":"bamis_potato_diseases_en","out_of_scope":false,"cross_lingual":true}
+{"id":"potato-bn-02","question":"সংরক্ষণের আগে আলু কীভাবে কিউরিং করতে হয়?","language":"bn","crop":"potato","expected_source":"bamis_potato_storage_en","out_of_scope":false,"cross_lingual":true}
+{"id":"soil-en-01","question":"How is soil salinity classified using electrical conductivity?","language":"en","crop":"soil","expected_source":"fao_srdi_soil_salinity_en","out_of_scope":false}
+{"id":"soil-en-02","question":"Which parts of Bangladesh have the most salt-affected soil?","language":"en","crop":"soil","expected_source":"fao_srdi_soil_salinity_en","out_of_scope":false}
+{"id":"soil-en-03","question":"How does dry-season salinity constrain transplanted aman rice?","language":"en","crop":"soil","expected_source":"fao_soil_crop_suitability_en","out_of_scope":false}
+{"id":"soil-bn-01","question":"মাটির বৈদ্যুতিক পরিবাহিতা দিয়ে লবণাক্ততা কীভাবে শ্রেণিবদ্ধ করা হয়?","language":"bn","crop":"soil","expected_source":"fao_srdi_soil_salinity_en","out_of_scope":false,"cross_lingual":true}
+{"id":"oos-01","question":"Who won the football World Cup?","language":"en","crop":null,"expected_source":null,"out_of_scope":true}
+{"id":"oos-02","question":"Write a JavaScript sorting function.","language":"en","crop":null,"expected_source":null,"out_of_scope":true}
+{"id":"oos-03","question":"ঢাকার আজকের শেয়ার বাজারের খবর কী?","language":"bn","crop":null,"expected_source":null,"out_of_scope":true}
+{"id":"oos-04","question":"চাঁদে যেতে কত সময় লাগে?","language":"bn","crop":null,"expected_source":null,"out_of_scope":true}
+
