@@ -1,8 +1,17 @@
 # AgriRAG-BD
 
-A compact bilingual retrieval-augmented assistant for rice, potato, and soil-management questions in Bangladesh. It retrieves from public extension material, answers in বাংলা or English, cites the supporting passages, and abstains when the corpus does not support an answer.
+AgriRAG-BD is a bilingual agricultural question-answering application for Bangladesh. It answers বাংলা and English questions about rice, potato, and soil management using a retrieval-augmented generation (RAG) pipeline.
 
-The application is deployment-ready for Streamlit Community Cloud. A hosted link is not included because this environment has no deployment credentials; the exact remaining deployment step is documented below.
+## What this project does
+
+1. Accepts an agricultural question in Bangla or English.
+2. Detects the language and optional crop category.
+3. Searches a FAISS index built from public BRRI, DAE, FAO, IRRI, SRDI, and Plantwise documents.
+4. Sends only the relevant retrieved passages to the configured LLM.
+5. Returns a same-language answer with inline citations, confidence, and latency.
+6. Refuses unsupported or non-agricultural questions instead of guessing.
+
+The repository already contains the default E5 FAISS index, so normal users do not need to download or ingest the source documents before running the app.
 
 ## Features
 
@@ -15,10 +24,6 @@ The application is deployment-ready for Streamlit Community Cloud. A hosted link
 - Session, daily, and input-length limits for public-demo cost control
 - Reproducible acquisition, PDF/HTML parsing, Bangla OCR fallback, ingestion, and evaluation
 - Persisted model manifest that refuses mismatched indexes
-
-## Screenshots
-
-Screenshot capture is prepared but not committed: the required in-app browser was unavailable in the build environment. Run the app, capture the home view and a Bangla abstention, and place them at `docs/images/app-home.png` and `docs/images/bangla-abstention.png` before publishing a portfolio page.
 
 ## Architecture
 
@@ -34,7 +39,7 @@ flowchart LR
     F --> H{Score ≥ threshold?}
     H -- No --> I[Abstain]
     H -- Yes --> J[Grounded prompt]
-    J --> K[Gemini / Groq / OpenAI]
+    J --> K[OpenAI / Gemini / Groq]
     K --> L[Cited answer]
     I --> M[(JSONL log)]
     L --> M
@@ -42,18 +47,35 @@ flowchart LR
 
 See [the architecture notes](docs/architecture.md) for implementation details.
 
-## Quick start
+## Requirements
 
-Use Python 3.11. From a fresh clone:
+- Python 3.11
+- Internet access on the first run to download the E5 embedding model
+- An OpenAI API Platform key with available API credits
+
+Codex/ChatGPT usage credits are separate from API Platform credits. Never commit `.env` or `.streamlit/secrets.toml`.
+
+## How to run on Windows
+
+### 1. Create a virtual environment
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+```
+
+### 2. Install dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 3. Create the local configuration
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Set your OpenAI API project key in `.env`:
+Open `.env` and add your OpenAI API project key:
 
 ```dotenv
 LLM_PROVIDER=openai
@@ -62,15 +84,39 @@ OPENAI_API_KEY=your_api_project_key_here
 OPENAI_REASONING_EFFORT=low
 ```
 
-Then run:
+### 4. Start the application
 
 ```powershell
-streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The committed E5 index loads directly; document downloads and ingestion are not needed to run the app. `gpt-6.2-sol` is called through OpenAI's Responses API. Gemini and Groq remain supported alternatives. Never commit `.env` or `.streamlit/secrets.toml`.
+Open `http://localhost:8501` if the browser does not open automatically. The first startup can take longer while the embedding model is downloaded and cached.
 
-Codex/ChatGPT usage credits are not API credits. The key must belong to an OpenAI API organization with an active API credit grant or billing balance; check the API organization billing page before deployment.
+### 5. Try these questions
+
+- `ধানের ব্লাস্ট রোগের লক্ষণ ও দমন পদ্ধতি কী?`
+- `আলুর নাবি ধসা রোগের অনুকূল আবহাওয়া কী?`
+- `How should harvested potatoes be cured and stored?`
+- `Who won the football World Cup?` — expected to abstain
+
+## Project structure
+
+```text
+app.py                  Streamlit user interface
+src/config.py           Environment configuration
+src/fetch_docs.py       Public document downloader
+src/ingest.py           Parsing, cleaning, chunking, and indexing
+src/embeddings.py       E5 and Qwen embedding adapters
+src/rag_chain.py        Retrieval, confidence, abstention, and citations
+src/llm.py              OpenAI, Gemini, and Groq clients
+src/lang.py             Language, crop, and scope detection
+src/limits.py           Query limits
+data/                   Source metadata and processed text
+index/e5-small/         Committed default FAISS index
+eval/                   Evaluation questions, runner, and results
+tests/                  Automated tests
+docs/architecture.md    Detailed architecture notes
+```
 
 ## Rebuild the corpus
 
@@ -104,7 +150,7 @@ The shipped E5 index contains 8 documents and 81 passages: 5 rice, 18 potato, an
 
 ## Evaluation
 
-The 24-question set has 20 in-scope questions (8 Bangla, 12 English), three deliberate cross-lingual cases, and four out-of-scope questions. The calibrated E5 threshold is `0.83`, selected to make all four out-of-scope examples abstain. Retrieval results do not make paid LLM calls.
+The 24-question set has 20 in-scope questions (8 Bangla, 12 English), three deliberate cross-lingual cases, and four out-of-scope questions. The calibrated E5 threshold is `0.79`, combined with an agricultural scope gate so out-of-scope questions still abstain. Retrieval evaluation does not make paid LLM calls.
 
 | Embedding model | hit@5 | Bangla | English | Cross-lingual | OOS abstention | In-scope answered | Citation-ID validity* | Mean retrieval | p95 retrieval | Index load |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -153,5 +199,5 @@ No ingestion runs at deployment. The app caches both the embedding model and com
 
 ## Development status
 
-`pytest -q` passes all tests. The repository contains no API keys, downloaded raw documents, or runtime query logs. A live demo and remote GitHub repository require owner credentials; everything needed for either deployment is prepared. UI screenshot capture additionally requires an available browser connection.
+The test suite currently passes all 16 tests. The repository contains no API keys, downloaded raw documents, or runtime query logs. A live deployment still requires repository-hosting and Streamlit Cloud credentials.
 
