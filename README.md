@@ -126,7 +126,7 @@ Raw publisher files are intentionally ignored, while source records, accessible 
 python -m src.fetch_docs
 python -m src.ingest
 python eval/run_eval.py --models intfloat/multilingual-e5-small
-pytest -q
+python -m pytest -q
 ```
 
 Tesseract with `ben` and `eng` language data is optional locally. If an image-only BRRI document cannot be OCRed, ingestion uses the small, verified accessible-text extracts in `data/accessible_text/` instead of silently indexing garbage.
