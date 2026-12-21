@@ -1,0 +1,4 @@
+# Optional OCR support on Debian-based hosts.
+tesseract-ocr
+tesseract-ocr-ben
+

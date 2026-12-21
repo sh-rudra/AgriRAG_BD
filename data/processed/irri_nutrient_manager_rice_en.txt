@@ -1,0 +1,23 @@
+Nutrient Manager has moved to http://webapps.irri.org/bd/rcm.
+Please update your bookmark:
+1. Click on the star (
+) icon by the address bar of your browser.
+2. In the prompt box, select the "Bookmarks
+Bar
+"
+3. Click "Done". You should now see the RCM BD v1.0 on your bookmarks bar.
+Delete the old bookmark:
+1. Click on the old bookmark of NMRice BD in the bookmarks bar.
+2. Click on the star (
+) icon by the address bar of your browser.
+3. In the prompt box, click "Remove
+"
+Use of the new site will enable offline access and use.
+Loading...
+N/A
+Listening For Cache Events From The Application Cache
+Application Status:
+Online
+-
+Check for an updated Cache
+Application Cache Events

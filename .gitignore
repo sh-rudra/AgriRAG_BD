@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+logs/*.jsonl
+logs/daily_usage.json
+data/raw/*
+!data/raw/.gitkeep
+data/fetch_failures.log
+index/qwen3-0.6b/
+.streamlit/secrets.toml
+

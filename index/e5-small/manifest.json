@@ -1,0 +1,17 @@
+{
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "dimension": 384,
+  "documents": 8,
+  "chunks": 81,
+  "chunk_size": 700,
+  "chunk_overlap": 100,
+  "crops": {
+    "rice": 5,
+    "potato": 18,
+    "soil": 58
+  },
+  "languages": {
+    "bn": 4,
+    "en": 77
+  }
+}
