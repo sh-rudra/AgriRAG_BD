@@ -13,12 +13,12 @@ import numpy as np
 try:
     from .config import ROOT, Settings, get_settings
     from .embeddings import get_embeddings
-    from .lang import detect_language, infer_crop
+    from .lang import detect_language, infer_crop, is_agricultural_query
     from .llm import LLMClient, LLMError
 except ImportError:
     from config import ROOT, Settings, get_settings
     from embeddings import get_embeddings
-    from lang import detect_language, infer_crop
+    from lang import detect_language, infer_crop, is_agricultural_query
     from llm import LLMClient, LLMError
 
 
@@ -167,7 +167,7 @@ class RAGChain:
         scores = [item["score"] for item in retrieved]
         confidence = confidence_label(scores, self.settings.abstain_threshold)
 
-        if not scores or scores[0] < self.settings.abstain_threshold:
+        if not is_agricultural_query(query) or not scores or scores[0] < self.settings.abstain_threshold:
             result = RAGResult(
                 abstain_message(language), [], "Low", True,
                 {"retrieval_ms": round(retrieval_ms, 1), "generation_ms": 0.0,

@@ -108,8 +108,8 @@ The 24-question set has 20 in-scope questions (8 Bangla, 12 English), three deli
 
 | Embedding model | hit@5 | Bangla | English | Cross-lingual | OOS abstention | In-scope answered | Citation-ID validity* | Mean retrieval | p95 retrieval | Index load |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| multilingual-e5-small (`0.83`) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 70.0% | 100.0% | 37.3 ms | 34.7 ms | 15,369.0 ms |
-| Qwen3-Embedding-0.6B (`0.36`) | 95.0% | 87.5% | 100.0% | 66.7% | 100.0% | 90.0% | 100.0% | 671.5 ms | 1,045.4 ms | 6,118.3 ms |
+| multilingual-e5-small (`0.79`) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 90.0% | 100.0% | 34.1 ms | 49.3 ms | 12,582.5 ms |
+| Qwen3-Embedding-0.6B (`0.36`) | 95.0% | 87.5% | 100.0% | 66.7% | 100.0% | 90.0% | 100.0% | 809.4 ms | 1,119.4 ms | 6,124.7 ms |
 
 \*Citation-ID validity uses a deterministic cited fixture and the production validator; it does not measure LLM faithfulness.
 
@@ -124,7 +124,7 @@ E5 is the deployment default because it had stronger retrieval hit rates, roughl
 | `OPENAI_REASONING_EFFORT` | `low` | OpenAI reasoning effort |
 | `EMBEDDING_MODEL` | `intfloat/multilingual-e5-small` | E5 or `Qwen/Qwen3-Embedding-0.6B` |
 | `TOP_K` | `5` | Retrieved passages |
-| `ABSTAIN_THRESHOLD` | E5 `0.83`; Qwen `0.36` | Optional minimum top cosine override |
+| `ABSTAIN_THRESHOLD` | E5 `0.79`; Qwen `0.36` | Optional minimum top cosine override |
 | `SESSION_QUERY_LIMIT` | `20` | Queries per browser session |
 | `DAILY_QUERY_LIMIT` | `200` | Shared single-instance daily limit |
 | `MAX_QUERY_CHARS` | `600` | Input cap |

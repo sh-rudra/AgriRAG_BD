@@ -56,3 +56,9 @@ def test_confidence_comes_from_scores():
     assert confidence_label([0.9, 0.7], 0.67) == "High"
     assert confidence_label([0.4], 0.67) == "Low"
 
+
+def test_high_similarity_out_of_scope_query_still_abstains():
+    chain = RAGChain(Settings(abstain_threshold=0.5), retriever=FakeRetriever(0.95), llm=FailLLM())
+    result = chain.ask("Who won the football World Cup?")
+    assert result.abstained
+

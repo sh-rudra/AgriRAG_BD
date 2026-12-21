@@ -13,9 +13,10 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import Settings
 from src.rag_chain import Retriever, valid_citation_ids
+from src.lang import is_agricultural_query
 
 MODEL_THRESHOLDS = {
-    "intfloat/multilingual-e5-small": 0.83,
+    "intfloat/multilingual-e5-small": 0.79,
     "Qwen/Qwen3-Embedding-0.6B": 0.36,
 }
 
@@ -45,7 +46,7 @@ def evaluate(model: str, threshold: float, top_k: int) -> dict:
         elapsed = (time.perf_counter() - started) * 1000
         latencies.append(elapsed)
         score = found[0]["score"] if found else -1.0
-        abstained = score < threshold
+        abstained = (not is_agricultural_query(item["question"])) or score < threshold
         if item["out_of_scope"]:
             oos_abstentions.append(abstained)
             hit = None

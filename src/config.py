@@ -52,7 +52,7 @@ class Settings(BaseSettings):
             }[self.llm_provider]
         if self.abstain_threshold is None:
             self.abstain_threshold = (
-                0.36 if self.embedding_model == "Qwen/Qwen3-Embedding-0.6B" else 0.83
+                0.36 if self.embedding_model == "Qwen/Qwen3-Embedding-0.6B" else 0.79
             )
         return self
 

@@ -37,3 +37,17 @@ def infer_crop(query: str) -> str | None:
     crop, score = max(scores.items(), key=lambda item: item[1])
     return crop if score else None
 
+
+def is_agricultural_query(query: str) -> bool:
+    """Conservative lexical scope gate used alongside semantic similarity."""
+    if infer_crop(query):
+        return True
+    q = query.lower()
+    general_terms = (
+        "agriculture", "farmer", "farming", "crop", "planting", "harvest",
+        "seed", "irrigation", "pest", "disease", "blast", "blight", "wilt",
+        "storage", "cultivation", "yield", "field", "কৃষি", "কৃষক", "ফসল",
+        "বীজ", "সেচ", "রোগ", "বালাই", "পোকা", "চাষ", "ফলন", "জমি",
+    )
+    return any(term in q for term in general_terms)
+
